@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Support – TG Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #a81c24;
+  --primary-dark: #8a161e;
+  --primary-light: #c4282f;
+  --accent: #1e3264;
+  --bg: #faf9f7;
+  --bg-card: #ffffff;
+  --bg-sidebar: #f4f1ed;
+  --text: #2c2c2c;
+  --text-muted: #6b6b6b;
+  --text-light: #999;
+  --border: #e8e4df;
+  --border-light: #f0ece7;
+  --success: #2e7d4f;
+  --warning: #c67b1a;
+  --info: #2a6cb6;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  padding: 36px 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212,160,74,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-badge .dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.header p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+}
+
+/* ─── SEARCH BAR ─── */
+.search-wrap {
+  max-width: 1100px;
+  margin: -22px auto 0;
+  padding: 0 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 0 20px;
+  border: 1px solid var(--border-light);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg), 0 0 0 3px rgba(139,30,45,0.08);
+}
+
+.search-icon {
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  padding: 16px 14px;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text);
+}
+
+.search-box input::placeholder { color: var(--text-light); }
+
+.search-count {
+  font-size: 12px;
+  color: var(--text-light);
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+/* ─── LAYOUT ─── */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  padding: 28px 40px 60px;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}
+
+.sidebar-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+}
+
+.sidebar a .nav-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  transition: all 0.15s;
+}
+
+.sidebar a:hover {
+  background: var(--bg-sidebar);
+  color: var(--text);
+}
+
+.sidebar a.active {
+  background: rgba(139,30,45,0.06);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sidebar a.active .nav-icon {
+  background: var(--primary);
+  color: #fff;
+}
+
+.sidebar a .count-badge {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-light);
+  background: var(--bg-sidebar);
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  margin-top: 24px;
+  padding: 16px 12px;
+  background: var(--bg-sidebar);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.sidebar-footer strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ─── CONTENT ─── */
+.content { flex: 1; min-width: 0; }
+
+.category-section {
+  margin-bottom: 36px;
+  animation: fadeUp 0.35s ease-out both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.category-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 17px;
+  background: rgba(139,30,45,0.07);
+  color: var(--primary);
+}
+
+.category-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.category-header .cat-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ─── FAQ ITEMS ─── */
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+
+.faq-item:hover { border-color: var(--border); box-shadow: var(--shadow-sm); }
+
+.faq-question {
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.faq-question:hover { background: rgba(139,30,45,0.02); }
+
+.faq-question .q-marker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(139,30,45,0.07);
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.faq-question .q-text { flex: 1; }
+
+.faq-question .q-arrow {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  transition: transform 0.25s ease, color 0.2s;
+  flex-shrink: 0;
+}
+
+.faq-item.active .faq-question { color: var(--primary); }
+.faq-item.active .faq-question .q-arrow {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 18px 18px 56px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  border-top: 1px solid var(--border-light);
+}
+
+.faq-item.active .faq-answer { display: block; padding-top: 16px; }
+
+.faq-answer .step-block {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin: 10px 0;
+  border-left: 3px solid var(--primary);
+}
+
+.faq-answer .step-block.warning { border-left-color: var(--warning); }
+.faq-answer .step-block.info { border-left-color: var(--info); }
+.faq-answer .step-block.success { border-left-color: var(--success); }
+
+.faq-answer .step-title {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.faq-answer ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.faq-answer li { margin-bottom: 4px; }
+
+.faq-answer .tag-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(139,30,45,0.06);
+  padding: 5px 12px;
+  border-radius: 16px;
+}
+
+/* ─── NO RESULTS ─── */
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-light);
+}
+
+.no-results .nr-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.no-results p { font-size: 14px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 800px) {
+  .main { flex-direction: column; padding: 20px 16px 40px; }
+  .sidebar { width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 4px; }
+  .sidebar-title { width: 100%; }
+  .sidebar-footer { display: none; }
+  .sidebar a { padding: 8px 10px; font-size: 12.5px; }
+  .sidebar a .nav-icon { width: 26px; height: 26px; font-size: 13px; }
+  .sidebar a .count-badge { display: none; }
+  .header { padding: 28px 16px 26px; }
+  .search-wrap { padding: 0 16px; }
+  .faq-answer { padding-left: 18px !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge"><span class="dot"></span> Phòng Công nghệ Thông tin</div>
+    <h1>IT Support — Câu hỏi thường gặp</h1>
+    <p>Trường Giang Bitumen Terminal · Tìm câu trả lời nhanh trước khi liên hệ hỗ trợ</p>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Tìm kiếm câu hỏi... (VD: mật khẩu, Teams, máy in)">
+    <span class="search-count" id="searchCount"></span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">Chủ đề</div>
+  <a href="#auth" class="active" data-cat="auth">
+    <span class="nav-icon">🔑</span> Tài khoản <span class="count-badge" data-count="auth"></span>
+  </a>
+  <a href="#email" data-cat="email">
+    <span class="nav-icon">✉️</span> Email <span class="count-badge" data-count="email"></span>
+  </a>
+  <a href="#teams" data-cat="teams">
+    <span class="nav-icon">💬</span> Teams <span class="count-badge" data-count="teams"></span>
+  </a>
+  <a href="#sharepoint" data-cat="sharepoint">
+    <span class="nav-icon">📁</span> SharePoint <span class="count-badge" data-count="sharepoint"></span>
+  </a>
+  <a href="#device" data-cat="device">
+    <span class="nav-icon">💻</span> Thiết bị <span class="count-badge" data-count="device"></span>
+  </a>
+  <a href="#security" data-cat="security">
+    <span class="nav-icon">🛡️</span> Bảo mật <span class="count-badge" data-count="security"></span>
+  </a>
+  <div class="sidebar-footer">
+    Cần hỗ trợ thêm?<br>
+    Nhắn tin tại <a href="https://teams.microsoft.com/l/channel/19%3A8837374affc245e7bb8dc497170daedc%40thread.tacv2/04_H%E1%BB%97%20tr%E1%BB%A3%20IT%20-%20IT%20Support?groupId=cba90a59-35f2-41d8-a83d-50a767196ac9&tenantId=4007403c-572e-4f7f-a756-003a9a35a8ab" target="_blank" style="color:var(--primary);font-weight:700;text-decoration:none;white-space:nowrap;">Channel IT Support</a>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <div class="no-results" id="noResults">
+    <div class="nr-icon">🔍</div>
+    <p>Không tìm thấy câu hỏi phù hợp.<br>Hãy thử từ khóa khác hoặc liên hệ Phòng CNTT.</p>
+  </div>
+
+  <!-- ═══ TÀI KHOẢN ═══ -->
+  <div class="category-section" id="auth" data-category="auth">
+    <div class="category-header">
+      <div class="category-icon">🔑</div>
+      <h2>Tài khoản & Đăng nhập</h2>
+      <span class="cat-count"></span>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Tôi quên mật khẩu, làm sao để đặt lại?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Cách tự đặt lại</div>
+          <ul>
+            <li>Mở trình duyệt, truy cập <a href="https://aka.ms/sspr" target="_blank" style="color:var(--primary);font-weight:600;">aka.ms/sspr</a></li>
+            <li>Nhập email công ty (dạng <strong>ten@tgterminal.vn</strong>)</li>
+            <li>Chọn phương thức xác thực: nhận mã qua <strong>Microsoft Authenticator</strong> hoặc SMS</li>
+            <li>Nhập mã xác thực → đặt mật khẩu mới</li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Yêu cầu mật khẩu mới</div>
+          <ul>
+            <li>Tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt</li>
+            <li>Không trùng với 5 mật khẩu gần nhất</li>
+            <li>Không chứa tên hoặc ngày sinh</li>
+          </ul>
+        </div>
+        <span class="tag-contact">⚠️ Không tự reset được → Liên hệ Phòng CNTT</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Tài khoản bị khóa, không đăng nhập được?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Nguyên nhân phổ biến</div>
+          <ul>
+            <li>Nhập sai mật khẩu quá 5 lần liên tiếp</li>
+            <li>Tài khoản bị khóa tạm thời bởi hệ thống bảo mật</li>
+            <li>Mật khẩu đã hết hạn (nếu có chính sách đổi định kỳ)</li>
+          </ul>
+        </div>
+        <div class="step-block success">
+          <div class="step-title">Cách xử lý</div>
+          <ul>
+            <li><strong>Chờ 30 phút</strong> rồi đăng nhập lại — hệ thống tự mở khóa sau thời gian chờ</li>
+            <li>Nếu vẫn không vào được, thử <strong>đặt lại mật khẩu</strong> qua <a href="https://aka.ms/sspr" target="_blank" style="color:var(--primary);font-weight:600;">aka.ms/sspr</a></li>
+            <li>Vẫn lỗi → liên hệ Phòng CNTT để mở khóa thủ công</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Đăng nhập lần đầu trên máy tính / điện thoại mới cần làm gì?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Các bước</div>
+          <ul>
+            <li>Đăng nhập bằng email công ty và mật khẩu được cấp</li>
+            <li>Hệ thống yêu cầu cài <strong>Microsoft Authenticator</strong> trên điện thoại (nếu chưa có)</li>
+            <li>Quét mã QR hiển thị trên màn hình bằng app Authenticator</li>
+            <li>Xác nhận bằng cách bấm <strong>Approve</strong> trên điện thoại</li>
+            <li>Hoàn tất → có thể sử dụng bình thường</li>
+          </ul>
+        </div>
+        <div class="step-block info">
+          <div class="step-title">Lưu ý</div>
+          <ul>
+            <li>Chuẩn bị sẵn điện thoại cá nhân đã cài Authenticator trước khi đăng nhập</li>
+            <li>Nếu đổi điện thoại mới, phải đăng ký lại Authenticator — liên hệ CNTT hỗ trợ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Microsoft Authenticator là gì? Tại sao phải dùng?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p>Authenticator là ứng dụng xác thực 2 lớp (<strong>MFA</strong>) của Microsoft. Khi đăng nhập, ngoài mật khẩu, hệ thống gửi thêm một yêu cầu xác nhận tới điện thoại — nhằm đảm bảo đúng là chính bạn đang đăng nhập, ngay cả khi mật khẩu bị lộ.</p>
+        <div class="step-block">
+          <div class="step-title">Cách hoạt động</div>
+          <ul>
+            <li>Nhập email + mật khẩu trên máy tính</li>
+            <li>Điện thoại hiện thông báo từ Authenticator → bấm <strong>Approve</strong></li>
+            <li>Hoặc nhập mã số hiển thị trên app (nếu được yêu cầu)</li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Quan trọng</div>
+          <ul>
+            <li><strong>Không gỡ app</strong> Authenticator khi chưa có hướng dẫn</li>
+            <li><strong>Không chia sẻ</strong> mã xác thực cho bất kỳ ai, kể cả đồng nghiệp</li>
+            <li>Nếu nhận thông báo Approve mà bạn không đăng nhập → bấm <strong>Deny</strong> ngay và báo CNTT</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Đổi điện thoại mới, Authenticator không hoạt động?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p>Khi đổi điện thoại, Authenticator trên máy cũ không tự chuyển sang máy mới. Bạn cần đăng ký lại.</p>
+        <div class="step-block">
+          <div class="step-title">Cách xử lý</div>
+          <ul>
+            <li>Cài <strong>Microsoft Authenticator</strong> trên điện thoại mới</li>
+            <li>Liên hệ Phòng CNTT để <strong>reset MFA</strong> trên hệ thống</li>
+            <li>Đăng nhập lại → hệ thống sẽ yêu cầu đăng ký Authenticator mới</li>
+            <li>Quét mã QR bằng điện thoại mới → hoàn tất</li>
+          </ul>
+        </div>
+        <span class="tag-contact">📱 Liên hệ CNTT trước khi bỏ điện thoại cũ</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Tôi muốn đổi mật khẩu (chưa quên, chỉ muốn đổi)?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Cách đổi</div>
+          <ul>
+            <li>Đăng nhập vào <strong>myaccount.microsoft.com</strong></li>
+            <li>Chọn <strong>Bảo mật</strong> (Security) → <strong>Đổi mật khẩu</strong> (Change password)</li>
+            <li>Nhập mật khẩu cũ → nhập mật khẩu mới 2 lần → Lưu</li>
+          </ul>
+        </div>
+        <p>Sau khi đổi, tất cả thiết bị sẽ yêu cầu đăng nhập lại bằng mật khẩu mới.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ EMAIL ═══ -->
+  <div class="category-section" id="email" data-category="email">
+    <div class="category-header">
+      <div class="category-icon">✉️</div>
+      <h2>Email (Outlook)</h2>
+      <span class="cat-count"></span>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Outlook dùng để làm gì? Khi nào dùng email, khi nào dùng Teams?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block info">
+          <div class="step-title">Phân biệt</div>
+          <ul>
+            <li><strong>Email (Outlook)</strong>: dùng cho trao đổi <strong>chính thức</strong> — gửi đối tác, báo cáo, văn bản cần lưu trữ lâu dài, thông tin có tính pháp lý</li>
+            <li><strong>Teams</strong>: dùng cho trao đổi <strong>nội bộ nhanh</strong> — hỏi đáp, thảo luận nhóm, chia sẻ file tạm, cuộc họp online</li>
+          </ul>
+        </div>
+        <p>Quy tắc đơn giản: nếu nội dung cần gửi cho người ngoài công ty hoặc cần lưu trữ chính thức → dùng Email. Nếu trao đổi nội bộ nhanh → dùng Teams.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Gửi email nhưng bị trả lại (bounced) thì sao?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Nguyên nhân thường gặp</div>
+          <ul>
+            <li>Địa chỉ email người nhận bị sai (thiếu ký tự, sai domain)</li>
+            <li>Hộp thư người nhận đầy</li>
+            <li>File đính kèm quá lớn (giới hạn thường là <strong>25 MB</strong>)</li>
+            <li>Email bị chặn bởi bộ lọc của bên nhận</li>
+          </ul>
+        </div>
+        <div class="step-block success">
+          <div class="step-title">Cách xử lý</div>
+          <ul>
+            <li>Đọc kỹ thông báo lỗi trong email trả về — thường ghi rõ lý do</li>
+            <li>Kiểm tra lại địa chỉ người nhận</li>
+            <li>File lớn: upload lên SharePoint/OneDrive rồi <strong>gửi link</strong> thay vì đính kèm</li>
+            <li>Vẫn lỗi: <strong>chụp màn hình thông báo lỗi</strong> gửi CNTT</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Email quan trọng rơi vào thư mục Spam / Junk?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Cách xử lý</div>
+          <ul>
+            <li>Mở thư mục <strong>Junk Email</strong> trong Outlook</li>
+            <li>Click chuột phải vào email bị nhầm → chọn <strong>"Not junk"</strong></li>
+            <li>Email sẽ được chuyển về Inbox, lần sau hệ thống sẽ không chặn nữa</li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Cảnh báo</div>
+          <ul>
+            <li>Chỉ đánh dấu "Not junk" cho email bạn <strong>chắc chắn biết người gửi</strong></li>
+            <li>Email lạ, link khả nghi, yêu cầu nhập mật khẩu → <strong>không mở, không click</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Cài Outlook trên điện thoại cá nhân như thế nào?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Các bước</div>
+          <ul>
+            <li>Tải <strong>Microsoft Outlook</strong> từ App Store (iPhone) hoặc Google Play (Android)</li>
+            <li>Mở app → chọn <strong>Add Account</strong></li>
+            <li>Nhập email công ty → nhập mật khẩu → xác thực MFA bằng Authenticator</li>
+            <li>Hoàn tất → email, lịch, danh bạ sẽ tự đồng bộ</li>
+          </ul>
+        </div>
+        <p>Nên dùng app <strong>Outlook</strong> thay vì cài email công ty vào app Mail mặc định — bảo mật tốt hơn và quản lý dễ hơn.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Gửi file lớn qua email không được, phải làm sao?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p>Email giới hạn đính kèm khoảng <strong>25 MB</strong>. File lớn hơn sẽ bị từ chối gửi.</p>
+        <div class="step-block success">
+          <div class="step-title">Giải pháp</div>
+          <ul>
+            <li>Upload file lên <strong>OneDrive</strong> hoặc <strong>SharePoint</strong></li>
+            <li>Trong Outlook, chọn <strong>Attach file → Browse cloud locations</strong> → chọn file</li>
+            <li>Outlook sẽ tự gửi <strong>link chia sẻ</strong> thay vì đính kèm file</li>
+            <li>Người nhận bấm link để tải — không giới hạn dung lượng</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Muốn tạo chữ ký email (signature) công ty?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Trên Outlook desktop</div>
+          <ul>
+            <li>Vào <strong>File → Options → Mail → Signatures</strong></li>
+            <li>Tạo signature mới, nhập thông tin: Họ tên, Chức danh, Số điện thoại, Email</li>
+            <li>Chọn áp dụng cho email mới và email trả lời</li>
+          </ul>
+        </div>
+        <p>Nếu công ty có mẫu chữ ký chuẩn, liên hệ Phòng CNTT để nhận mẫu.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TEAMS ═══ -->
+  <div class="category-section" id="teams" data-category="teams">
+    <div class="category-header">
+      <div class="category-icon">💬</div>
+      <h2>Microsoft Teams</h2>
+      <span class="cat-count"></span>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Microsoft Teams là gì?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p>Microsoft Teams là ứng dụng <strong>làm việc nhóm</strong> của Microsoft, được công ty sử dụng làm nền tảng giao tiếp nội bộ chính.</p>
+        <div class="step-block info">
+          <div class="step-title">Teams giúp bạn</div>
+          <ul>
+            <li><strong>Chat</strong> — nhắn tin nhanh 1-1 hoặc theo nhóm, thay thế Zalo/Messenger cho công việc</li>
+            <li><strong>Channels</strong> — trao đổi theo chủ đề (phòng ban, dự án), ai cũng xem được lịch sử mà không cần hỏi lại</li>
+            <li><strong>Họp online</strong> — gọi video, chia sẻ màn hình, ghi chú cuộc họp</li>
+            <li><strong>Chia sẻ file</strong> — gửi file trực tiếp, cùng xem và sửa file ngay trong Teams</li>
+            <li><strong>Tích hợp</strong> — kết nối với Outlook (lịch), SharePoint (tài liệu), Planner (công việc) trong một giao diện duy nhất</li>
+          </ul>
+        </div>
+        <p>Hiểu đơn giản: Teams là <strong>"văn phòng ảo"</strong> — nơi bạn chat, họp, chia sẻ file và phối hợp công việc, tất cả trong một ứng dụng.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Tại sao công ty dùng Teams thay vì Zalo?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p>Zalo rất tiện để liên lạc cá nhân, nhưng <strong>không phù hợp</strong> cho quản lý công việc doanh nghiệp. Đây là lý do công ty chọn Teams:</p>
+        <div class="step-block">
+          <div class="step-title">Bảo mật & Kiểm soát</div>
+          <ul>
+            <li>Tài khoản Teams do công ty quản lý — khi nhân viên nghỉ việc, công ty thu hồi được tài khoản và dữ liệu. Zalo thì không thể</li>
+            <li>Dữ liệu trên Teams được mã hóa và lưu trữ trên hệ thống Microsoft 365 của công ty, tuân thủ tiêu chuẩn bảo mật quốc tế</li>
+            <li>Zalo không có cơ chế kiểm soát — file gửi qua Zalo, công ty không quản lý được ai có, ai chuyển tiếp</li>
+          </ul>
+        </div>
+        <div class="step-block info">
+          <div class="step-title">Tổ chức & Hiệu quả</div>
+          <ul>
+            <li><strong>Channels theo chủ đề</strong> — trao đổi có tổ chức, nhân viên mới vào đọc lại được toàn bộ lịch sử. Group Zalo thì tin nhắn trôi mất</li>
+            <li><strong>File không bị lưu trên điện thoại cá nhân</strong> — tất cả file chia sẻ trong Teams đều nằm trên SharePoint, tìm lại dễ dàng</li>
+            <li><strong>Tích hợp công việc</strong> — lịch họp, tài liệu, danh sách công việc đều nằm chung một nơi</li>
+            <li><strong>Không lẫn lộn công việc và cá nhân</strong> — tách biệt rõ ràng giữa tin nhắn công ty và tin nhắn riêng</li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Quy định</div>
+          <ul>
+            <li>Trao đổi công việc <strong>bắt buộc</strong> qua Teams hoặc Email — không dùng Zalo cho nội dung công việc</li>
+            <li>Zalo chỉ dùng cho liên lạc cá nhân hoặc trường hợp khẩn cấp khi không truy cập được Teams</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Cài Teams trên điện thoại cá nhân như thế nào?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Các bước</div>
+          <ul>
+            <li>Tải <strong>Microsoft Teams</strong> từ App Store / Google Play</li>
+            <li>Đăng nhập bằng email công ty + mật khẩu</li>
+            <li>Xác thực MFA bằng Authenticator</li>
+            <li>Bật thông báo (Notifications) để không bỏ lỡ tin nhắn</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Không thấy team hoặc channel của mình?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Kiểm tra</div>
+          <ul>
+            <li>Cuộn xuống cuối danh sách bên trái → bấm <strong>"See all your teams"</strong></li>
+            <li>Nếu thấy team nhưng bị ẩn → click chuột phải → <strong>Show</strong></li>
+            <li>Nếu không thấy team trong danh sách → bạn chưa được thêm vào</li>
+          </ul>
+        </div>
+        <span class="tag-contact">👤 Liên hệ CNTT để được thêm vào team</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Cách tạo cuộc họp online trên Teams?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Cách 1: Từ Teams</div>
+          <ul>
+            <li>Mở Teams → chọn <strong>Calendar</strong> ở thanh bên trái</li>
+            <li>Bấm <strong>+ New meeting</strong></li>
+            <li>Nhập tiêu đề, thời gian, thêm người tham dự</li>
+            <li>Bấm <strong>Send</strong> → người tham dự nhận email mời kèm link Teams</li>
+          </ul>
+        </div>
+        <div class="step-block info">
+          <div class="step-title">Mời người ngoài công ty</div>
+          <ul>
+            <li>Thêm email người ngoài vào mục <strong>Add required attendees</strong></li>
+            <li>Họ sẽ nhận link tham gia qua email — <strong>không cần tài khoản</strong> công ty</li>
+            <li>Khi vào phòng họp, họ sẽ chờ ở "lobby" cho đến khi bạn cho phép vào</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Chia sẻ file trong Teams thì file lưu ở đâu?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block info">
+          <div class="step-title">Quy tắc lưu trữ</div>
+          <ul>
+            <li>File gửi trong <strong>channel</strong> → lưu trên <strong>SharePoint</strong> của team đó (thư mục tương ứng với tên channel)</li>
+            <li>File gửi trong <strong>chat 1-1 hoặc group chat</strong> → lưu trên <strong>OneDrive</strong> cá nhân của người gửi</li>
+          </ul>
+        </div>
+        <p>Mở tab <strong>Files</strong> trong channel hoặc chat để xem lại tất cả file đã gửi.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Micro / camera không hoạt động trong cuộc họp?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Kiểm tra từng bước</div>
+          <ul>
+            <li>Kiểm tra micro / camera có đang bị <strong>tắt (mute)</strong> trên thanh cuộc họp không</li>
+            <li>Kiểm tra <strong>quyền truy cập</strong>: trình duyệt hoặc hệ điều hành có thể đang chặn Teams sử dụng micro/camera</li>
+            <li>Bấm <strong>⋯ (More) → Device settings</strong> trong cuộc họp → chọn đúng thiết bị đầu vào</li>
+            <li>Thử <strong>thoát ra và vào lại</strong> cuộc họp</li>
+            <li>Khởi động lại máy tính nếu các bước trên không hiệu quả</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Cách ghim tin nhắn hoặc lưu tin quan trọng?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Ghim tin nhắn (trong channel)</div>
+          <ul>
+            <li>Di chuột vào tin nhắn → bấm <strong>⋯</strong> → chọn <strong>Pin</strong></li>
+            <li>Tin nhắn ghim sẽ hiện ở đầu channel, mọi thành viên đều thấy</li>
+          </ul>
+        </div>
+        <div class="step-block">
+          <div class="step-title">Lưu tin nhắn (cho cá nhân)</div>
+          <ul>
+            <li>Di chuột vào tin nhắn → bấm <strong>⋯</strong> → chọn <strong>Save this message</strong></li>
+            <li>Xem lại: bấm vào ảnh đại diện góc trên phải → <strong>Saved</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SHAREPOINT ═══ -->
+  <div class="category-section" id="sharepoint" data-category="sharepoint">
+    <div class="category-header">
+      <div class="category-icon">📁</div>
+      <h2>SharePoint & OneDrive</h2>
+      <span class="cat-count"></span>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">SharePoint và OneDrive khác nhau thế nào?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block info">
+          <div class="step-title">Phân biệt</div>
+          <ul>
+            <li><strong>OneDrive</strong> = ổ cứng cá nhân trên cloud. File của riêng bạn, chỉ bạn thấy (trừ khi bạn chia sẻ)</li>
+            <li><strong>SharePoint</strong> = kho tài liệu chung của phòng ban / dự án. Nhiều người cùng truy cập theo quyền được cấp</li>
+          </ul>
+        </div>
+        <p>Quy tắc: file cá nhân, bản nháp → <strong>OneDrive</strong>. File chính thức, cần nhiều người xem → <strong>SharePoint</strong>.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Truy cập SharePoint từ ngoài văn phòng được không?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p><strong>Được.</strong> SharePoint và OneDrive hoạt động trên cloud — truy cập được từ bất kỳ đâu có internet.</p>
+        <div class="step-block">
+          <div class="step-title">Cách truy cập</div>
+          <ul>
+            <li>Mở trình duyệt → vào <strong>office.com</strong></li>
+            <li>Đăng nhập bằng email công ty + MFA</li>
+            <li>Chọn <strong>SharePoint</strong> hoặc <strong>OneDrive</strong> từ menu ứng dụng</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Vào SharePoint bị "Access Denied" là vì sao?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block warning">
+          <div class="step-title">Nguyên nhân</div>
+          <ul>
+            <li>Bạn chưa được cấp quyền truy cập vào site / thư mục đó</li>
+            <li>Quyền của bạn đã bị thay đổi hoặc thu hồi</li>
+            <li>Bạn đang truy cập bằng sai tài khoản (tài khoản cá nhân thay vì công ty)</li>
+          </ul>
+        </div>
+        <div class="step-block">
+          <div class="step-title">Cách xử lý</div>
+          <ul>
+            <li>Kiểm tra đang đăng nhập bằng email <strong>@tgterminal.vn</strong></li>
+            <li>Nếu đúng tài khoản mà vẫn lỗi → liên hệ <strong>trưởng bộ phận</strong> để xác nhận quyền</li>
+            <li>CNTT sẽ cấp quyền sau khi có sự đồng ý của quản lý</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Lỡ xóa file trên SharePoint / OneDrive, lấy lại được không?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p><strong>Được</strong>, trong vòng 93 ngày.</p>
+        <div class="step-block success">
+          <div class="step-title">Cách lấy lại</div>
+          <ul>
+            <li>Mở SharePoint hoặc OneDrive</li>
+            <li>Bấm <strong>Recycle Bin</strong> (Thùng rác) ở menu bên trái</li>
+            <li>Tìm file cần khôi phục → chọn → bấm <strong>Restore</strong></li>
+            <li>File sẽ trở về đúng thư mục ban đầu</li>
+          </ul>
+        </div>
+        <span class="tag-contact">⏰ Quá 93 ngày → liên hệ CNTT, có thể không khôi phục được</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Nhiều người cùng sửa 1 file có bị ghi đè không?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p><strong>Không</strong> — SharePoint và OneDrive hỗ trợ <strong>đồng chỉnh sửa (co-authoring)</strong> cho file Word, Excel, PowerPoint.</p>
+        <div class="step-block">
+          <div class="step-title">Cách hoạt động</div>
+          <ul>
+            <li>Mở file trực tiếp trên trình duyệt hoặc app Office</li>
+            <li>Nhiều người có thể sửa <strong>cùng lúc</strong> — thay đổi hiện real-time</li>
+            <li>Mỗi lần lưu, hệ thống tạo <strong>phiên bản (version)</strong> mới</li>
+            <li>Nếu cần quay lại bản cũ: click chuột phải vào file → <strong>Version history</strong></li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Lưu ý</div>
+          <ul>
+            <li>Nên mở file <strong>trên trình duyệt</strong> (Edit in browser) để co-authoring hoạt động tốt nhất</li>
+            <li>Tránh tải file về máy → sửa → upload lại, vì sẽ ghi đè bản của người khác</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Đồng bộ SharePoint / OneDrive về máy tính cá nhân?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Cách đồng bộ</div>
+          <ul>
+            <li>Mở thư mục SharePoint hoặc OneDrive trên trình duyệt</li>
+            <li>Bấm nút <strong>Sync</strong> trên thanh công cụ</li>
+            <li>Máy tính sẽ mở app OneDrive và bắt đầu đồng bộ</li>
+            <li>Thư mục đồng bộ sẽ hiện trong <strong>File Explorer</strong> (Windows) hoặc <strong>Finder</strong> (Mac)</li>
+          </ul>
+        </div>
+        <p>File đồng bộ hoạt động <strong>offline</strong> — sửa khi không có mạng, tự đồng bộ khi có mạng lại.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ THIẾT BỊ ═══ -->
+  <div class="category-section" id="device" data-category="device">
+    <div class="category-header">
+      <div class="category-icon">💻</div>
+      <h2>Máy tính & Thiết bị</h2>
+      <span class="cat-count"></span>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Kết nối máy in văn phòng như thế nào?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p>Mỗi máy in cần được cấu hình riêng tùy vị trí làm việc và loại máy in.</p>
+        <span class="tag-contact">🖨️ Liên hệ CNTT để được cài đặt — cần mang laptop tới hoặc hẹn lịch hỗ trợ từ xa</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Laptop chạy chậm, treo máy thường xuyên?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Tự khắc phục trước</div>
+          <ul>
+            <li><strong>Khởi động lại máy</strong> (Restart, không phải Shutdown rồi bật lại — khác nhau trên Windows 10/11)</li>
+            <li>Đóng các ứng dụng không dùng — đặc biệt các tab trình duyệt mở nhiều</li>
+            <li>Kiểm tra ổ cứng còn trống bao nhiêu: mở <strong>This PC</strong>, xem ổ C còn trên 10% không</li>
+            <li>Xóa file tạm: <strong>Windows + R</strong> → gõ <strong>%temp%</strong> → xóa tất cả file trong thư mục</li>
+          </ul>
+        </div>
+        <span class="tag-contact">🔧 Vẫn chậm sau khi thử → Liên hệ CNTT, có thể cần nâng cấp phần cứng</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Kết nối WiFi văn phòng?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Các bước</div>
+          <ul>
+            <li>Mở <strong>Settings → Network & Internet → WiFi</strong></li>
+            <li>Chọn mạng WiFi công ty (tên mạng sẽ được thông báo khi nhận việc)</li>
+            <li>Nhập mật khẩu WiFi (hỏi CNTT nếu chưa biết)</li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Lưu ý</div>
+          <ul>
+            <li>Không chia sẻ mật khẩu WiFi cho khách hoặc người ngoài khi chưa được phép</li>
+            <li>Nếu WiFi yếu hoặc mất kết nối liên tục → báo CNTT kèm <strong>vị trí cụ thể</strong> bạn đang ngồi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Màn hình không hiển thị khi cắm HDMI / cổng nối?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Kiểm tra</div>
+          <ul>
+            <li>Bấm <strong>Windows + P</strong> → chọn <strong>Duplicate</strong> hoặc <strong>Extend</strong></li>
+            <li>Rút cáp rồi cắm lại, đảm bảo cắm chặt</li>
+            <li>Thử cổng khác trên laptop (nếu có)</li>
+            <li>Thử với dây cáp / adapter khác</li>
+          </ul>
+        </div>
+        <span class="tag-contact">🖥️ Vẫn không nhận → Liên hệ CNTT</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Cần cài phần mềm mới trên máy tính công ty?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block warning">
+          <div class="step-title">Quy định</div>
+          <ul>
+            <li><strong>Không tự ý cài</strong> phần mềm lên máy tính công ty</li>
+            <li>Gửi yêu cầu tới CNTT qua channel IT Support, nêu rõ: <strong>tên phần mềm, mục đích sử dụng</strong></li>
+            <li>CNTT sẽ kiểm tra bản quyền và bảo mật trước khi cài đặt</li>
+          </ul>
+        </div>
+        <p>Các phần mềm Microsoft 365 (Word, Excel, PowerPoint, Teams...) có thể tự cài từ <strong>office.com → Install Office</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BẢO MẬT ═══ -->
+  <div class="category-section" id="security" data-category="security">
+    <div class="category-header">
+      <div class="category-icon">🛡️</div>
+      <h2>Bảo mật thông tin</h2>
+      <span class="cat-count"></span>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Nhận được email lạ yêu cầu bấm link hoặc nhập mật khẩu?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block warning">
+          <div class="step-title">Đây có thể là email lừa đảo (Phishing)</div>
+          <ul>
+            <li><strong>Không bấm</strong> vào bất kỳ link nào</li>
+            <li><strong>Không nhập</strong> mật khẩu hay thông tin cá nhân</li>
+            <li><strong>Không tải</strong> file đính kèm</li>
+            <li><strong>Không trả lời</strong> email đó</li>
+          </ul>
+        </div>
+        <div class="step-block">
+          <div class="step-title">Dấu hiệu nhận biết</div>
+          <ul>
+            <li>Địa chỉ người gửi trông lạ hoặc giống nhưng không đúng domain công ty</li>
+            <li>Nội dung tạo cảm giác <strong>khẩn cấp</strong>: "tài khoản sắp bị khóa", "xác nhận ngay"</li>
+            <li>Link khi di chuột vào hiện URL khác với text hiển thị</li>
+            <li>Lỗi chính tả, ngữ pháp bất thường</li>
+          </ul>
+        </div>
+        <span class="tag-contact">🚨 Báo ngay cho CNTT — chuyển tiếp email lạ, không xóa</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Nghi ngờ tài khoản bị ai đó truy cập trái phép?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Hành động ngay</div>
+          <ul>
+            <li><strong>Đổi mật khẩu ngay</strong> tại myaccount.microsoft.com</li>
+            <li><strong>Báo CNTT</strong> qua Teams hoặc gọi trực tiếp — không chờ</li>
+            <li>Kiểm tra <strong>Sign-in activity</strong>: vào myaccount.microsoft.com → Security → Sign-in activity, xem có đăng nhập lạ không</li>
+          </ul>
+        </div>
+        <div class="step-block warning">
+          <div class="step-title">Dấu hiệu bị xâm nhập</div>
+          <ul>
+            <li>Nhận thông báo MFA nhưng bạn không đăng nhập</li>
+            <li>Email trong hộp thư Sent có email bạn không gửi</li>
+            <li>Đồng nghiệp nhận tin nhắn / email lạ từ tài khoản bạn</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Mất laptop / điện thoại có cài tài khoản công ty?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block">
+          <div class="step-title">Hành động ngay</div>
+          <ul>
+            <li><strong>Báo CNTT ngay lập tức</strong> — dù ngoài giờ hành chính</li>
+            <li>CNTT sẽ <strong>khóa tài khoản</strong> và <strong>xóa dữ liệu từ xa</strong> trên thiết bị bị mất</li>
+            <li>Đổi mật khẩu trên thiết bị khác</li>
+          </ul>
+        </div>
+        <p>Đây là tình huống <strong>khẩn cấp</strong> — càng báo sớm, rủi ro lộ dữ liệu càng thấp.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Những điều KHÔNG ĐƯỢC LÀM với tài khoản công ty?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <div class="step-block warning">
+          <div class="step-title">Nghiêm cấm</div>
+          <ul>
+            <li><strong>Không chia sẻ</strong> mật khẩu cho bất kỳ ai — kể cả đồng nghiệp, quản lý</li>
+            <li><strong>Không dùng email công ty</strong> đăng ký tài khoản cá nhân (mạng xã hội, mua hàng online...)</li>
+            <li><strong>Không lưu mật khẩu</strong> trên giấy dán ở bàn làm việc hoặc file text trên máy</li>
+            <li><strong>Không cho mượn</strong> laptop / điện thoại đã đăng nhập tài khoản công ty</li>
+            <li><strong>Không cài phần mềm crack</strong> hoặc từ nguồn không rõ ràng</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="q-marker">Q</span>
+        <span class="q-text">Dùng máy tính công cộng (quán net, máy khách sạn) có an toàn không?</span>
+        <span class="q-arrow">▾</span>
+      </div>
+      <div class="faq-answer">
+        <p><strong>Không nên</strong> đăng nhập tài khoản công ty trên máy tính công cộng.</p>
+        <div class="step-block warning">
+          <div class="step-title">Rủi ro</div>
+          <ul>
+            <li>Máy có thể cài phần mềm ghi lại bàn phím (keylogger)</li>
+            <li>Trình duyệt có thể lưu mật khẩu mà bạn không biết</li>
+            <li>Phiên đăng nhập có thể không được đăng xuất hoàn toàn</li>
+          </ul>
+        </div>
+        <div class="step-block success">
+          <div class="step-title">Nếu bắt buộc phải dùng</div>
+          <ul>
+            <li>Dùng chế độ <strong>Incognito / Private</strong> của trình duyệt</li>
+            <li><strong>Đăng xuất</strong> hoàn toàn khi xong</li>
+            <li><strong>Đổi mật khẩu</strong> ngay khi có thể sau đó</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+// Accordion
+const items = document.querySelectorAll('.faq-item');
+items.forEach(item => {
+  item.querySelector('.faq-question').addEventListener('click', () => {
+    const isActive = item.classList.contains('active');
+    // Close all in same category
+    item.closest('.category-section').querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  });
+});
+
+// Count badges
+document.querySelectorAll('.category-section').forEach(section => {
+  const cat = section.dataset.category;
+  const count = section.querySelectorAll('.faq-item').length;
+  section.querySelector('.cat-count').textContent = count + ' câu hỏi';
+  const badge = document.querySelector(`.count-badge[data-count="${cat}"]`);
+  if (badge) badge.textContent = count;
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchCount = document.getElementById('searchCount');
+const noResults = document.getElementById('noResults');
+const sections = document.querySelectorAll('.category-section');
+
+searchInput.addEventListener('input', function() {
+  const keyword = this.value.toLowerCase().trim();
+  let totalVisible = 0;
+
+  sections.forEach(section => {
+    let sectionVisible = 0;
+    section.querySelectorAll('.faq-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const match = !keyword || text.includes(keyword);
+      item.style.display = match ? '' : 'none';
+      if (match) sectionVisible++;
+    });
+    section.style.display = sectionVisible > 0 ? '' : 'none';
+    totalVisible += sectionVisible;
+  });
+
+  noResults.style.display = (keyword && totalVisible === 0) ? 'block' : 'none';
+  searchCount.textContent = keyword ? (totalVisible + ' kết quả') : '';
+});
+
+// Sidebar active on scroll
+const navLinks = document.querySelectorAll('.sidebar a[data-cat]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.sidebar a[data-cat="${entry.target.dataset.category}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// Smooth scroll
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById(link.dataset.cat);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
